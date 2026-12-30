@@ -3,39 +3,53 @@ tag-template: '$RESOLVED_VERSION'
 
 
 categories:
+  - type: pre-exclude
+    when:
+      labels:
+        - ':arrow_up: bump'
+        - 'skip-changelog'
   - title: '💥 Breaking changes'
-    labels:
-      - ':boom: breaking change'
+    semver-increment: major
+    when:
+      labels:
+        - ':boom: breaking change'
   - title: '🚀 New Features'
-    labels:
-      - ':rocket: feature'
+    semver-increment: minor
+    when:
+      labels:
+        - ':rocket: feature'
   - title: '👻 Bug Fixes'
-    labels:
-      - ':ghost: bug'
+    when:
+      labels:
+        - ':ghost: bug'
   - title: '🗄️ Deprecations'
-    labels:
-      - ':file_cabinet: deprecation'
+    when:
+      labels:
+        - ':file_cabinet: deprecation'
   - title: '📃 Documentation'
-    labels:
-      - ':book: documentation'
+    when:
+      labels:
+        - ':book: documentation'
   - title: '🧰 Maintenance'
-    labels:
-      - ':building_construction: build'
-      - ':construction_worker_woman: ci'
-      - ':clapper: github_actions'
+    when:
+      labels:
+        - ':building_construction: build'
+        - ':construction_worker_woman: ci'
+        - ':clapper: github_actions'
   - title: '🔬 Other updates'
-    labels:
-      - ':nail_care: style'
-      - ':test_tube: testing'
-      - ':racing_car: performance'
-      - ':sparkles: code quality'
-      - ':sparkles: enhancement'
+    when:
+      labels:
+        - ':nail_care: style'
+        - ':test_tube: testing'
+        - ':racing_car: performance'
+        - ':sparkles: code quality'
+        - ':sparkles: enhancement'
   - title: '🧩 Dependency Updates'
-    labels:
-      - ':recycle: dependencies'
-exclude-labels:
-  - ':arrow_up: bump'
-  - 'skip-changelog'
+    when:
+      labels:
+        - ':recycle: dependencies'
+  - type: version-resolver
+    semver-increment: patch
 
 autolabeler:
   - label: ':rocket: feature'
@@ -68,18 +82,8 @@ autolabeler:
     title:
       - '/Deprecate/i'
 
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
-
-
-version-resolver:
-  major:
-    labels:
-      - 'breaking'
-  minor:
-    labels:
-      - 'feature'
-  default: patch
 
 template: |
   ## What's Changed
